@@ -118,6 +118,7 @@ function startClientAppearance(): void {
       previous.fontFamilyComposer !== settings.fontFamilyComposer ||
       previous.fontSizeInterface !== settings.fontSizeInterface ||
       previous.fontSizePrompt !== settings.fontSizePrompt ||
+      previous.fontSizeContent !== settings.fontSizeContent ||
       previous.fontSizeCode !== settings.fontSizeCode ||
       previous.fontSmoothing !== settings.fontSmoothing ||
       previousSeparateFonts !== separateFonts
@@ -128,6 +129,7 @@ function startClientAppearance(): void {
         composer: settings.fontFamilyComposer,
         sizeInterface: settings.fontSizeInterface,
         sizePrompt: settings.fontSizePrompt,
+        sizeContent: settings.fontSizeContent,
         sizeCode: settings.fontSizeCode,
         smoothing: settings.fontSmoothing,
         separate: separateFonts,

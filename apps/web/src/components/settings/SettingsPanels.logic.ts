@@ -87,6 +87,7 @@ type TypographySettings = Pick<
   | "fontFamilyTerminal"
   | "fontSizeInterface"
   | "fontSizePrompt"
+  | "fontSizeContent"
   | "fontSizeCode"
   | "fontSizeTerminal"
   | "fontSmoothing"
@@ -104,6 +105,9 @@ export function getChangedTypographySettingLabels(
     ...(settings.fontFamilyComposer !== DEFAULT_UNIFIED_SETTINGS.fontFamilyComposer ||
     settings.fontSizePrompt !== DEFAULT_UNIFIED_SETTINGS.fontSizePrompt
       ? [resolve(msg("Prompt font"))]
+      : []),
+    ...(settings.fontSizeContent !== DEFAULT_UNIFIED_SETTINGS.fontSizeContent
+      ? [resolve(msg("Content font size"))]
       : []),
     ...(settings.fontFamilyCode !== DEFAULT_UNIFIED_SETTINGS.fontFamilyCode ||
     settings.fontSizeCode !== DEFAULT_UNIFIED_SETTINGS.fontSizeCode

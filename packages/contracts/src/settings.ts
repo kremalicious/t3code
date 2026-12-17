@@ -198,6 +198,14 @@ export const PromptFontSize = Schema.Int.check(
 export type PromptFontSize = typeof PromptFontSize.Type;
 export const DEFAULT_PROMPT_FONT_SIZE: PromptFontSize = 14;
 
+export const MIN_CONTENT_FONT_SIZE = 12;
+export const MAX_CONTENT_FONT_SIZE = 20;
+export const ContentFontSize = Schema.Int.check(
+  Schema.isBetween({ minimum: MIN_CONTENT_FONT_SIZE, maximum: MAX_CONTENT_FONT_SIZE }),
+);
+export type ContentFontSize = typeof ContentFontSize.Type;
+export const DEFAULT_CONTENT_FONT_SIZE: ContentFontSize = 14;
+
 export const MIN_CODE_FONT_SIZE = 10;
 export const MAX_CODE_FONT_SIZE = 18;
 export const CodeFontSize = Schema.Int.check(
@@ -518,6 +526,9 @@ export const ClientSettingsSchema = Schema.Struct({
   ),
   fontSizePrompt: PromptFontSize.pipe(
     Schema.withDecodingDefault(Effect.succeed(DEFAULT_PROMPT_FONT_SIZE)),
+  ),
+  fontSizeContent: ContentFontSize.pipe(
+    Schema.withDecodingDefault(Effect.succeed(DEFAULT_CONTENT_FONT_SIZE)),
   ),
   fontSizeCode: CodeFontSize.pipe(
     Schema.withDecodingDefault(Effect.succeed(DEFAULT_CODE_FONT_SIZE)),
@@ -2508,6 +2519,7 @@ export const ClientSettingsPatch = Schema.Struct({
   githubStarPromptDismissed: Schema.optionalKey(Schema.Boolean),
   fontSizeInterface: Schema.optionalKey(InterfaceFontSize),
   fontSizePrompt: Schema.optionalKey(PromptFontSize),
+  fontSizeContent: Schema.optionalKey(ContentFontSize),
   fontSizeCode: Schema.optionalKey(CodeFontSize),
   fontSizeTerminal: Schema.optionalKey(TerminalFontSize),
   fontFamilyCode: Schema.optionalKey(FontFamilyPreference),

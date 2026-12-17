@@ -3,10 +3,12 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 import {
   DEFAULT_UNIFIED_SETTINGS,
   MAX_CODE_FONT_SIZE,
+  MAX_CONTENT_FONT_SIZE,
   MAX_INTERFACE_FONT_SIZE,
   MAX_PROMPT_FONT_SIZE,
   MAX_TERMINAL_FONT_SIZE,
   MIN_CODE_FONT_SIZE,
+  MIN_CONTENT_FONT_SIZE,
   MIN_INTERFACE_FONT_SIZE,
   MIN_PROMPT_FONT_SIZE,
   MIN_TERMINAL_FONT_SIZE,
@@ -98,6 +100,40 @@ function InterfaceFontRow({ preview }: { preview?: ReactNode }) {
         onChange: (fontSizeInterface) => updateSettings({ fontSizeInterface }),
       }}
       {...(preview !== undefined ? { preview } : {})}
+    />
+  );
+}
+
+function ContentFontSizeRow() {
+  const gt = useGT();
+  const searchableSetting = useSearchableSetting();
+  const settings = useScopedSettings();
+  const updateSettings = useUpdateScopedSettings();
+  return (
+    <SettingsRow
+      {...searchableSetting("content-font-size")}
+      description={gt`Chat messages, plans, and Markdown previews.`}
+      resetAction={
+        settings.fontSizeContent !== DEFAULT_UNIFIED_SETTINGS.fontSizeContent ? (
+          <SettingResetButton
+            ariaLabel={gt`Reset content font size to default`}
+            onClick={() =>
+              updateSettings({ fontSizeContent: DEFAULT_UNIFIED_SETTINGS.fontSizeContent })
+            }
+          />
+        ) : null
+      }
+      control={
+        <FontSizeSelect
+          size={{
+            label: gt`Content font size`,
+            min: MIN_CONTENT_FONT_SIZE,
+            max: MAX_CONTENT_FONT_SIZE,
+            value: settings.fontSizeContent,
+            onChange: (fontSizeContent) => updateSettings({ fontSizeContent }),
+          }}
+        />
+      }
     />
   );
 }
@@ -289,6 +325,7 @@ function FontSettingsGroup() {
   return (
     <>
       <InterfaceFontRow />
+      <ContentFontSizeRow />
       <PromptFontRow />
       <CodeFontRow />
       <TerminalFontRow />
@@ -326,6 +363,7 @@ function SimpleFontRows() {
   return (
     <>
       <InterfaceFontRow preview={<PromptFontPreview />} />
+      <ContentFontSizeRow />
       <CodeFontRow
         title={gt`Monospace font`}
         resetLabel={gt`Reset monospace font to default`}
@@ -540,29 +578,7 @@ function FontFamilySettingsRow({
   const control = (
     <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto @min-[32rem]/settings-row:flex-nowrap">
       <div className="min-w-36 flex-1 sm:w-44 sm:flex-none">{familyControl}</div>
-      <Select
-        value={String(size.value)}
-        onValueChange={(next) => {
-          if (typeof next !== "string") return;
-          const parsed = Number(next);
-          if (Number.isInteger(parsed) && parsed >= size.min && parsed <= size.max) {
-            size.onChange(parsed);
-          }
-        }}
-      >
-        <SelectTrigger size="sm" className="w-22 shrink-0" aria-label={size.label}>
-          <SelectValue>{size.value} px</SelectValue>
-        </SelectTrigger>
-        <SelectPopup align="end" alignItemWithTrigger={false}>
-          {Array.from({ length: size.max - size.min + 1 }, (_, index) => size.min + index).map(
-            (px) => (
-              <SelectItem hideIndicator key={px} value={String(px)}>
-                {px} px
-              </SelectItem>
-            ),
-          )}
-        </SelectPopup>
-      </Select>
+      <FontSizeSelect size={size} />
     </div>
   );
   return (
@@ -575,5 +591,43 @@ function FontFamilySettingsRow({
     >
       {preview}
     </SettingsRow>
+  );
+}
+
+function FontSizeSelect({
+  size,
+}: {
+  size: {
+    label: string;
+    min: number;
+    max: number;
+    value: number;
+    onChange: (v: number) => void;
+  };
+}) {
+  return (
+    <Select
+      value={String(size.value)}
+      onValueChange={(next) => {
+        if (typeof next !== "string") return;
+        const parsed = Number(next);
+        if (Number.isInteger(parsed) && parsed >= size.min && parsed <= size.max) {
+          size.onChange(parsed);
+        }
+      }}
+    >
+      <SelectTrigger size="sm" className="w-22 shrink-0" aria-label={size.label}>
+        <SelectValue>{size.value} px</SelectValue>
+      </SelectTrigger>
+      <SelectPopup align="end" alignItemWithTrigger={false}>
+        {Array.from({ length: size.max - size.min + 1 }, (_, index) => size.min + index).map(
+          (px) => (
+            <SelectItem hideIndicator key={px} value={String(px)}>
+              {px} px
+            </SelectItem>
+          ),
+        )}
+      </SelectPopup>
+    </Select>
   );
 }

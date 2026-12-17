@@ -468,6 +468,12 @@ const SETTINGS_SEARCH_ITEMS = [
     searchTerms: [msg("typography family size system sans")],
   },
   {
+    id: "content-font-size",
+    title: msg("Content font size"),
+    to: "/settings/appearance",
+    searchTerms: [msg("typography text size chat messages markdown reading")],
+  },
+  {
     id: "prompt-font",
     title: msg("Prompt font"),
     to: "/settings/appearance",
