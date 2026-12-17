@@ -1951,6 +1951,9 @@ code {
 :root {
   --diffs-font-family: var(--font-mono);
   --diffs-header-font-family: var(--font-sans);
+  /* File names beside code (diff headers, file trees) are set in the sans font, which reads about
+     8% smaller than the monospace code at the same pixel size. */
+  --font-size-code-label: calc(var(--font-size-code, 12px) * 1.08);
 }
 
 /* Pele diagrams read their colors through these, so a theme change recolors
@@ -2037,7 +2040,7 @@ code {
 .chat-markdown .chat-markdown-table-container,
 .composer-tiptap ul,
 .composer-tiptap ol {
-  margin: 0.65rem 0;
+  margin: 0.75em 0;
 }
 
 :is(.chat-markdown, .composer-tiptap) h1,
@@ -2046,7 +2049,7 @@ code {
 :is(.chat-markdown, .composer-tiptap) h4,
 :is(.chat-markdown, .composer-tiptap) h5,
 :is(.chat-markdown, .composer-tiptap) h6 {
-  margin: 1.25rem 0 0.5rem;
+  margin: 1.25em 0 0.5em;
   font-weight: 600;
   line-height: 1.3;
   color: var(--contrast-foreground);
@@ -2173,7 +2176,7 @@ code {
 }
 
 .chat-markdown li + li {
-  margin-top: 0.25rem;
+  margin-top: 0.25em;
 }
 
 /* GitHub-style task lists: the checkbox replaces the list marker. */
@@ -2865,4 +2868,14 @@ code {
 
 .messages-timeline-scroll:focus-visible {
   outline: none;
+}
+
+/* Timeline rows size text with text-sm, text-xs and leading-relaxed. Rebinding those tokens here
+   puts every row on the content size and line height; color carries the hierarchy. */
+.messages-timeline-scroll {
+  --text-sm: var(--font-size-content);
+  --text-sm--line-height: 1.5;
+  --text-xs: var(--font-size-content);
+  --text-xs--line-height: 1.5;
+  --leading-relaxed: 1.5;
 }
