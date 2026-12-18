@@ -2871,11 +2871,16 @@ code {
 }
 
 /* Timeline rows size text with text-sm, text-xs and leading-relaxed. Rebinding those tokens here
-   puts every row on the content size and line height; color carries the hierarchy. */
+   puts every row on the content size and line height; color carries the hierarchy. Timestamps
+   keep the interface's small size. */
 .messages-timeline-scroll {
   --text-sm: var(--font-size-content);
   --text-sm--line-height: 1.5;
   --text-xs: var(--font-size-content);
   --text-xs--line-height: 1.5;
   --leading-relaxed: 1.5;
+}
+
+.messages-timeline-scroll [data-timeline-timestamp] {
+  font-size: 0.75rem;
 }

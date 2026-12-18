@@ -33,6 +33,7 @@ export function TimelineRowTimestamp({
             alwaysVisible && "pointer-events-auto static opacity-100",
             className,
           )}
+          data-timeline-timestamp
         />
       }
       label={formatChatTimestampTooltip(createdAt, timestampFormat, m)}
